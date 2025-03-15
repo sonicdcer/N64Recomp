@@ -59,12 +59,20 @@ bool read_symbols(N64Recomp::Context& context, const ELFIO::elfio& elf_file, ELF
         }
 
         if (section_index < context.sections.size()) {
+            static int cond = 0;
             // Check if this symbol is the entrypoint
             // TODO this never fires, the check is broken due to signedness
-            if (elf_config.has_entrypoint && value == elf_config.entrypoint_address && type == ELFIO::STT_FUNC) {
+            if (value == 0x0000000080067000 && cond == 0) {
+                type = ELFIO::STT_FUNC;
+                name = "entrypoint";
+                fmt::print(stderr, "FUNCTION!: \n");
+                cond = 1;
+            }
+            if (elf_config.has_entrypoint && (uint32_t) value == elf_config.entrypoint_address && type == ELFIO::STT_FUNC) {
                 if (found_entrypoint_func) {
                     fmt::print(stderr, "Ambiguous entrypoint: {}\n", name);
-                    return false;
+                    value = 0x80067000;
+                    // return false;
                 }
                 found_entrypoint_func = true;
                 fmt::print("Found entrypoint, original name: {}\n", name);

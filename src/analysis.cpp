@@ -318,11 +318,15 @@ bool N64Recomp::analyze_function(const N64Recomp::Context& context, const N64Rec
         cur_jtbl.rom = cur_jtbl.vram + func.rom - func.vram;
         cur_jtbl.section_index = func.section_index;
 
-        while (vram < end_address) {
+        while (vram < end_address ) {
             // Retrieve the current entry of the jump table
             // TODO same as above
             uint32_t rom_addr = vram + func.rom - func.vram;
+            if (rom_addr > 0x00BFFFF0 - 4) {
+                return true;
+            }
             uint32_t jtbl_word = byteswap(*reinterpret_cast<const uint32_t*>(&context.rom[rom_addr]));
+
 
             if (cur_jtbl.got_offset.has_value() && got_ram_addr.has_value()) {
                 // Position independent jump tables have values that are offsets from the GOT,

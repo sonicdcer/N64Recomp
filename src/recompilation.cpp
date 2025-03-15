@@ -426,6 +426,11 @@ bool process_instruction(GeneratorType& generator, const N64Recomp::Context& con
         {
             Cop0Reg reg = instr.Get_cop0d();
             switch (reg) {
+                case Cop0Reg::COP0_Index:
+                case Cop0Reg::COP0_EntryLo0:
+                case Cop0Reg::COP0_EntryLo1:
+                case Cop0Reg::COP0_EntryHi:
+                case Cop0Reg::COP0_PageMask:
             case Cop0Reg::COP0_Status:
                 print_indent();
                 generator.emit_cop0_status_write(rt);

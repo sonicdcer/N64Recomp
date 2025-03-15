@@ -562,9 +562,11 @@ const std::unordered_set<std::string> N64Recomp::renamed_funcs {
     "sincosf",
     "sinf",
     "cosf",
+    "acos",
     "__sinf",
     "__cosf",
     "asinf",
+    "asin",
     "acosf",
     "atanf",
     "atan2f",
@@ -583,6 +585,7 @@ const std::unordered_set<std::string> N64Recomp::renamed_funcs {
     "strchr",
     "strlen",
     "strtok",
+    "strtol",
     "sprintf",
     "bzero",
     "bcopy",
@@ -657,4 +660,12 @@ const std::unordered_set<std::string> N64Recomp::renamed_funcs {
     "div64_32",
     "__moddi3",
     "_matherr",
+
+    "isalpha",
+    "isdigit",
+        "isspace",
+        "toupper",
+        "strncmp",
+        "strncpy",
+
 };
