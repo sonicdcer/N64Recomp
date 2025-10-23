@@ -559,6 +559,7 @@ const std::unordered_set<std::string> N64Recomp::ignored_funcs {
     "clear_IP6",
     "send",
     "kdebugserver",
+    "toupper",
 };
 
 const std::unordered_set<std::string> N64Recomp::renamed_funcs {
@@ -651,6 +652,7 @@ const std::unordered_set<std::string> N64Recomp::renamed_funcs {
     "clear_bufs",
     "fill_inbuf",
     "flush_window",
+    "toupper"
 
     // libgcc math routines
     "__muldi3",
