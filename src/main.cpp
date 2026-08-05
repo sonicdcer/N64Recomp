@@ -442,7 +442,7 @@ int main(int argc, char** argv) {
 
             for (uint32_t func_index : context.functions_by_vram[config.entrypoint]) {
                 auto& func = context.functions[func_index];
-                if (func.rom == 0x1000) {
+                if (func.rom == 0x00800000) {
                     rename_function(func_index, "recomp_entrypoint");
                     found_entrypoint = true;
                     break;
